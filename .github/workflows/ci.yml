@@ -33,7 +33,7 @@ jobs:
         # generator does not emit gofmt-clean code and they are overwritten on
         # regeneration. Everything hand-written must be formatted.
         run: |
-          unformatted="$(gofmt -s -l . | xargs -r grep -L '^// Code generated .* DO NOT EDIT\.$' || true)"
+          unformatted="$(gofmt -s -l main.go internal tools | xargs -r grep -L '^// Code generated .* DO NOT EDIT\.$' || true)"
           if [ -n "$unformatted" ]; then
             echo "These files need gofmt -s -w:"
             echo "$unformatted"

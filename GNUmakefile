@@ -18,7 +18,7 @@ generate:
 # The file list is taken first so that a gofmt failure (e.g. a syntax error)
 # fails the target instead of being hidden by the pipeline.
 fmt:
-	@files="$$(gofmt -s -l -e .)" || exit 1; \
+	@files="$$(gofmt -s -l -e main.go internal tools)" || exit 1; \
 	printf '%s\n' "$$files" | grep . | xargs -r grep -L '^// Code generated .* DO NOT EDIT\.$$' | xargs -r gofmt -s -w -e
 
 test:

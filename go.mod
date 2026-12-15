@@ -2,6 +2,9 @@ module terraform-provider-fe
 
 go 1.26.12
 
+// Third-party licences and sources kept for redistribution, not part of this module.
+ignore ./THIRD_PARTY_LICENSES
+
 require (
 	github.com/hashicorp/terraform-plugin-framework v1.19.0
 	github.com/hashicorp/terraform-plugin-framework-validators v0.19.0

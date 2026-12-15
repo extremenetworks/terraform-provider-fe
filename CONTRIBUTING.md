@@ -19,7 +19,7 @@ Never commit device addresses, credentials, tokens or Terraform state.
 ## Checks before pushing
 
 ```bash
-gofmt -s -l .          # must print nothing
+gofmt -s -l main.go internal tools   # must print nothing but generated files
 golangci-lint run      # must report 0 issues
 go vet ./...
 go test -race ./...
