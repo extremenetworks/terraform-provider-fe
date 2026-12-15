@@ -32,7 +32,7 @@ Every setting can also come from the environment: `FE_HOST`, `FE_BASE_PATH`, `FE
 
 | Type | Name |
 |---|---|
-| Resource | `fe_autosense`, `fe_autosense_port`, `fe_ethernet_interface`, `fe_ethernet_link_flap_detection`, `fe_ethernet_port_global`, `fe_isis_global_settings`, `fe_lag`, `fe_spbm_global_settings`, `fe_spbm_instance`, `fe_vlan` |
+| Resource | `fe_autosense`, `fe_autosense_port`, `fe_ethernet_interface`, `fe_ethernet_link_flap_detection`, `fe_ethernet_port_global`, `fe_isis_global_settings`, `fe_lag`, `fe_slpp_global_settings`, `fe_slpp_port`, `fe_slpp_vlan`, `fe_spbm_global_settings`, `fe_spbm_instance`, `fe_vlan` |
 | Data source | `fe_autosense`, `fe_autosense_port`, `fe_autosense_port_states`, `fe_autosense_ports`, `fe_ethernet_eee_states`, `fe_ethernet_interface`, `fe_ethernet_interface_state`, `fe_ethernet_interfaces`, `fe_ethernet_interfaces_state`, `fe_ethernet_link_flap_detection`, `fe_ethernet_link_flap_detection_state`, `fe_ethernet_port_global`, `fe_isis_global_settings`, `fe_lag`, `fe_lag_state`, `fe_lag_states`, `fe_lags`, `fe_vlan_state`, `fe_vlan`, `fe_vlans_state`, `fe_vlans`, `fe_openapi_state`, `fe_spbm_global_settings`, `fe_spbm_instance` |
 | Action | `fe_ethernet_cable_test`, `fe_ethernet_interface_speed_set`, `fe_cli`, `fe_http_req` (Terraform 1.14 or later) |
 

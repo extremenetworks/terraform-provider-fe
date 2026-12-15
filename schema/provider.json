@@ -2126,6 +2126,48 @@
         "computed": true
       }
     },
+    "fe_slpp_global_settings": {
+      "enabled": {
+        "type": "tftypes.Bool",
+        "required": true
+      }
+    },
+    "fe_slpp_port": {
+      "enable_guard": {
+        "type": "tftypes.Bool",
+        "optional": true,
+        "computed": true
+      },
+      "enable_packet_rx": {
+        "type": "tftypes.Bool",
+        "optional": true,
+        "computed": true
+      },
+      "guard_timeout": {
+        "type": "tftypes.Number",
+        "optional": true,
+        "computed": true
+      },
+      "packet_rx_threshold": {
+        "type": "tftypes.Number",
+        "optional": true,
+        "computed": true
+      },
+      "port": {
+        "type": "tftypes.String",
+        "required": true
+      }
+    },
+    "fe_slpp_vlan": {
+      "enabled": {
+        "type": "tftypes.Bool",
+        "required": true
+      },
+      "vlan_id": {
+        "type": "tftypes.Number",
+        "required": true
+      }
+    },
     "fe_spbm_global_settings": {
       "enabled": {
         "type": "tftypes.Bool",
