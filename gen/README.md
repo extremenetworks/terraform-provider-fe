@@ -86,6 +86,22 @@ In that copy, resolve local references and flatten only the compositions require
 
 Validate the YAML, then rerun `tfplugin-openapi` with the modified file as its final argument. Retain the modified input here so regeneration remains auditable.
 
+### Unsupported `anyOf` Schemas
+
+#### SLPP: guardTimeout
+
+`slpp_generator_config.yml` needs this edit in the modified input. `SlppPortSettings_guardTimeout` is an `anyOf` of two integer ranges (0, or 10-65535); `tfplugingen-openapi` reports `unsupported multi-type` and skips the attribute, which drops the `slpp_port` resource. Replace the component with a single integer:
+
+```yaml
+    SlppPortSettings_guardTimeout:
+      maximum: 65535
+      minimum: 0
+      type: integer
+      title: SlppPortSettings_guardTimeout
+```
+
+The generated validator then accepts 1-9, which the device rejects. Enforce "0 or 10-65535" in the handwritten `slpp_port` resource.
+
 ## 4. Generate Framework Schemas and Models
 
 `tfplugin-framework` reads the exact JSON file produced and reviewed above and generates files which contain schemas for the objects defined in the generator config:
