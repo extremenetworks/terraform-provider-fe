@@ -36,6 +36,16 @@ var (
 // errExclusive is returned instead of the device's "Operation not allowed".
 var errExclusive = errors.New("enable_guard and enable_packet_rx cannot both be true on a port")
 
+// portSettingDescriptions is shared with the data sources.
+var portSettingDescriptions = map[string]string{
+	"enable_guard": "Whether SLPP Guard is enabled: the port is disabled when it receives an SLPP packet. " +
+		"Cannot be combined with `enable_packet_rx`.",
+	"enable_packet_rx": "Whether the port counts received SLPP packets and is disabled when `packet_rx_threshold` " +
+		"is reached. Cannot be combined with `enable_guard`.",
+	"guard_timeout":       "Seconds a port disabled by SLPP Guard stays disabled: 10 to 65535, or 0 to keep it disabled until it is enabled again by hand.",
+	"packet_rx_threshold": "Number of received SLPP packets that disables the port, 1 to 500.",
+}
+
 var portName = regexp.MustCompile(`^\d{1,3}:\d{1,3}(:\d{1,2})?$`)
 
 type slppPortResource struct{ client *client.Client }
@@ -77,22 +87,14 @@ func (r *slppPortResource) Schema(ctx context.Context, _ resource.SchemaRequest,
 		"**Destroy resets the port**: `enable_guard` and `enable_packet_rx` to `false`, `packet_rx_threshold` to `1` " +
 		"(OpenAPI defaults) and `guard_timeout` to `60` (factory value)."
 
-	descriptions := map[string]string{
-		"enable_guard": "Whether SLPP Guard is enabled: the port is disabled when it receives an SLPP packet. " +
-			"Cannot be combined with `enable_packet_rx`.",
-		"enable_packet_rx": "Whether the port counts received SLPP packets and is disabled when `packet_rx_threshold` " +
-			"is reached. Cannot be combined with `enable_guard`.",
-		"guard_timeout":       "Seconds a port disabled by SLPP Guard stays disabled: 10 to 65535, or 0 to keep it disabled until it is enabled again by hand.",
-		"packet_rx_threshold": "Number of received SLPP packets that disables the port, 1 to 500.",
-	}
 	for name, attribute := range resp.Schema.Attributes {
 		switch typed := attribute.(type) {
 		case resourceschema.BoolAttribute:
-			typed.MarkdownDescription = descriptions[name]
+			typed.MarkdownDescription = portSettingDescriptions[name]
 			typed.PlanModifiers = append(typed.PlanModifiers, boolplanmodifier.UseStateForUnknown())
 			resp.Schema.Attributes[name] = typed
 		case resourceschema.Int64Attribute:
-			typed.MarkdownDescription = descriptions[name]
+			typed.MarkdownDescription = portSettingDescriptions[name]
 			typed.PlanModifiers = append(typed.PlanModifiers, int64planmodifier.UseStateForUnknown())
 			if name == "guard_timeout" { // an anyOf in the OpenAPI, which the generator cannot express
 				typed.Validators = []validator.Int64{int64validator.Any(int64validator.OneOf(0), int64validator.Between(10, 65535))}

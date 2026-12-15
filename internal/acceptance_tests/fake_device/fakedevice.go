@@ -99,6 +99,7 @@ type Device struct {
 	slppEnabled   bool
 	slppVLANs     map[string]bool
 	slppPorts     map[string]map[string]any
+	slppGuard     map[string]slppGuardState
 	faults        []fault
 	version       string
 }
@@ -131,6 +132,7 @@ func New(t testing.TB) *Device {
 		linkFlap:      LinkFlapDefaults(),
 		slppVLANs:     map[string]bool{},
 		slppPorts:     map[string]map[string]any{},
+		slppGuard:     map[string]slppGuardState{},
 	}
 	for port := 1; port <= 48; port++ {
 		d.ports["1:"+strconv.Itoa(port)] = AutosensePortDefaults()

@@ -101,7 +101,7 @@ func TestAccSlppVlanErrors(t *testing.T) {
 		return acctest.ProviderConfig(device) + fmt.Sprintf("resource \"fe_slpp_vlan\" \"this\" {\n  vlan_id = %d\n  enabled = true\n}\n", id)
 	}
 	testCase(t, func() error { return nil },
-		resource.TestStep{Config: config(999), ExpectError: regexp.MustCompile(`VLAN with ID 999\s+does not exist`)},
+		resource.TestStep{Config: config(999), ExpectError: regexp.MustCompile(`VLAN with ID 999\s+does\s+not\s+exist`)},
 		resource.TestStep{Config: config(4051), ExpectError: regexp.MustCompile(`SPBM\s+Bvlan\s+should\s+not\s+be`)},
 		resource.TestStep{Config: config(4095), ExpectError: regexp.MustCompile(`between 1 and 4094`)},
 	)

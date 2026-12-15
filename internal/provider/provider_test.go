@@ -68,6 +68,11 @@ func TestProviderRegistration(t *testing.T) {
 		"fe_vlans_state",
 		"fe_vlan",
 		"fe_vlans",
+		"fe_slpp",
+		"fe_slpp_global_settings",
+		"fe_slpp_port",
+		"fe_slpp_state",
+		"fe_slpp_vlan",
 	}
 	var dataSourceNames []string
 	for _, factory := range provider.DataSources(ctx) {

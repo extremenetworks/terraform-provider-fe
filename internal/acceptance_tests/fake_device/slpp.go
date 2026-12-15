@@ -4,7 +4,9 @@
 package fakedevice
 
 import (
+	"maps"
 	"net/http"
+	"slices"
 	"strings"
 )
 
@@ -61,8 +63,35 @@ func (d *Device) PatchSlppPort(port string, settings map[string]any) {
 	merge(d.slppPorts[port], settings)
 }
 
+type slppGuardState struct {
+	status     string
+	timerCount int64
+}
+
+// SetSlppGuardState sets the SLPP Guard state a port reports: MONITORING on a
+// guarded port with link, or BLOCKING with the seconds since it was disabled.
+func (d *Device) SetSlppGuardState(port, status string, timerCount int64) {
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	d.slppGuard[port] = slppGuardState{status: status, timerCount: timerCount}
+}
+
 // routeSlpp serves the SLPP endpoints and reports whether path is one.
 func (d *Device) routeSlpp(w http.ResponseWriter, method, path string, body []byte) bool {
+	if path == "/v0/state/slpp" && method == http.MethodGet {
+		ports := []any{}
+		for _, port := range slices.SortedFunc(maps.Keys(d.slppPorts), comparePortNumbers) {
+			// Every simulated port is down, and the device reports NONE for a
+			// port without link, with SLPP Guard enabled or not.
+			state, ok := d.slppGuard[port]
+			if !ok {
+				state = slppGuardState{status: "NONE"}
+			}
+			ports = append(ports, map[string]any{"portName": port, "safeGuard": map[string]any{"origin": "CONFIG", "status": state.status, "timerCount": state.timerCount}})
+		}
+		writeJSON(w, map[string]any{"ports": ports})
+		return true
+	}
 	if path != slppPath && !strings.HasPrefix(path, slppPath+"/") {
 		return false
 	}
@@ -87,10 +116,10 @@ func (d *Device) routeSlpp(w http.ResponseWriter, method, path string, body []by
 func (d *Device) slppGlobal(w http.ResponseWriter, method, path string, body []byte) {
 	if method == http.MethodGet {
 		ports, vlans := []any{}, []any{}
-		for port, settings := range d.slppPorts {
-			ports = append(ports, map[string]any{"portName": port, "portSettings": settings})
+		for _, port := range slices.SortedFunc(maps.Keys(d.slppPorts), comparePortNumbers) {
+			ports = append(ports, map[string]any{"portName": port, "portSettings": d.slppPorts[port]})
 		}
-		for id, settings := range d.vlans {
+		for id, settings := range d.vlans { // in no particular order, as on the device
 			vlans = append(vlans, map[string]any{"vlanId": settings["id"], "enabled": d.slppVLANs[id]})
 		}
 		writeJSON(w, map[string]any{"enabled": d.slppEnabled, "ports": ports, "vlans": vlans})
