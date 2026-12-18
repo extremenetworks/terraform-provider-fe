@@ -10,7 +10,9 @@ resource needs, and how to maintain the simulated device used by the acceptance 
    `tfplugingen-framework` and are overwritten on regeneration (see `gen/README.md`).
 3. Run the checks below.
 4. Update `CHANGELOG.md` (FEATURES / ENHANCEMENTS / BUG FIXES) for user-visible changes, and run `make generate`: it
-   regenerates the docs and the schema snapshot `schema/provider.json`.
+   regenerates the docs and the schema snapshot `schema/provider.json`, adds the copyright header to generated code,
+   and rebuilds `THIRD_PARTY_LICENSES/` (licence texts of the modules compiled into the provider) after a dependency
+   change.
 5. Open a pull request. CI runs build, lint, unit tests and the acceptance tests, and fails if the examples are not
    formatted or if `make generate` changes any file (commit the regenerated docs).
 

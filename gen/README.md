@@ -19,6 +19,9 @@ tfplugingen-framework module. (last used: v0.4.1)
 
 Since this terraform project needs to work with VOSS versions v9.3.1 and beyond, keep a OpenApi yaml file inside this folder thats newer than v9.3.1.
 
+The OpenAPI file is Extreme Networks' API specification and is not published with the provider: `.gitignore` keeps
+`gen/*.yaml` and the `*_provider_spec.json` files made from it (step 3) out of the repository. Never commit them.
+
 Before generating, record the resource/data-source names, paths and HTTP methods, identity/import format, response shapes, and delete semantics. 
 
 ## 2. Configure the OpenAPI Generator
@@ -84,7 +87,7 @@ cp fabric-engine-openapi_9.4.1.yaml fabric-engine-openapi_9.4.1_modified.yaml
 
 In that copy, resolve local references and flatten only the compositions required by the selected operations, including nested array items. Merge properties and required lists while preserving constraints, descriptions, formats, enums, and other metadata. Do not silently resolve conflicting properties or change discriminator/polymorphic semantics. 
 
-Validate the YAML, then rerun `tfplugin-openapi` with the modified file as its final argument. Retain the modified input here so regeneration remains auditable.
+Validate the YAML, then rerun `tfplugin-openapi` with the modified file as its final argument. Keep the modified input next to the original, outside the repository like it, so regeneration can be repeated.
 
 ## 4. Generate Framework Schemas and Models
 
@@ -97,7 +100,7 @@ tfplugingen-framework generate all \
 	--package provider_fe
 ```
 
-Inspect the emitted `resource_<name>/` and `datasource_<name>/` packages. Copy only the packages for this use case into `../internal/provider/<use_case>/generated/`, preserving their generated headers. Do not copy generated provider wiring over `../internal/provider/provider.go`. Apply and verify any remaining manual schema corrections after installation.
+Inspect the emitted `resource_<name>/` and `datasource_<name>/` packages. Copy only the packages for this use case into `../internal/provider/<use_case>/generated/`, preserving their generated headers. `make generate` then adds the Extreme Networks copyright header above the generator's `Code generated` line. Do not copy generated provider wiring over `../internal/provider/provider.go`. Apply and verify any remaining manual schema corrections after installation.
 
 ## 5. Scaffold Handwritten Behavior
 

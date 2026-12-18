@@ -23,3 +23,8 @@ example.tf
 *.bak
 *.backup
 *.log
+
+# Generator inputs derived from the Fabric Engine OpenAPI specification
+# (see gen/README.md). They stay outside the repository.
+gen/*.yaml
+gen/*_provider_spec.json

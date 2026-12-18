@@ -1,6 +1,6 @@
 # Security
 
-Do not open a public issue for a security problem. Report vulnerabilities to your Extreme Networks security contact or product security team (replace this line with the agreed address before the first release).
+Do not open a public issue for a security problem. Report vulnerabilities to Extreme Networks PSIRT at psirt@extremenetworks.com.
 
 The provider handles device credentials and API tokens. Contributors must keep them out of logs, error messages, examples, tests and state-like fixtures.
 

@@ -2,7 +2,7 @@ github.com/fatih/color,https://github.com/fatih/color/blob/v1.18.0/LICENSE.md,MI
 github.com/golang/protobuf/ptypes/empty,https://github.com/golang/protobuf/blob/v1.5.4/LICENSE,BSD-3-Clause
 github.com/hashicorp/go-hclog,https://github.com/hashicorp/go-hclog/blob/v1.6.3/LICENSE,MIT
 github.com/hashicorp/go-plugin,https://github.com/hashicorp/go-plugin/blob/v1.7.0/LICENSE,MPL-2.0
-github.com/hashicorp/go-uuid,https://github.com/hashicorp/go-uuid/blob/v1.0.3/LICENSE,MPL-2.0
+github.com/hashicorp/go-uuid,https://github.com/hashicorp/go-uuid/blob/v1.0.4/LICENSE,MPL-2.0
 github.com/hashicorp/terraform-plugin-framework,https://github.com/hashicorp/terraform-plugin-framework/blob/v1.19.0/LICENSE,MPL-2.0
 github.com/hashicorp/terraform-plugin-framework-validators,https://github.com/hashicorp/terraform-plugin-framework-validators/blob/v0.19.0/LICENSE,MPL-2.0
 github.com/hashicorp/terraform-plugin-go,https://github.com/hashicorp/terraform-plugin-go/blob/v0.31.0/LICENSE,MPL-2.0
@@ -16,9 +16,9 @@ github.com/mitchellh/go-testing-interface,https://github.com/mitchellh/go-testin
 github.com/oklog/run,https://github.com/oklog/run/blob/v1.2.0/LICENSE,Apache-2.0
 github.com/vmihailenco/msgpack/v5,https://github.com/vmihailenco/msgpack/blob/v5.4.1/LICENSE,BSD-2-Clause
 github.com/vmihailenco/tagparser/v2,https://github.com/vmihailenco/tagparser/blob/v2.0.0/LICENSE,BSD-2-Clause
-golang.org/x/net,https://cs.opensource.google/go/x/net/+/v0.64.0:LICENSE,BSD-3-Clause
-golang.org/x/sys/unix,https://cs.opensource.google/go/x/sys/+/v0.50.0:LICENSE,BSD-3-Clause
-golang.org/x/text,https://cs.opensource.google/go/x/text/+/v0.44.0:LICENSE,BSD-3-Clause
+golang.org/x/net,https://cs.opensource.google/go/x/net/+/v0.65.0:LICENSE,BSD-3-Clause
+golang.org/x/sys/unix,https://cs.opensource.google/go/x/sys/+/v0.51.0:LICENSE,BSD-3-Clause
+golang.org/x/text,https://cs.opensource.google/go/x/text/+/v0.45.0:LICENSE,BSD-3-Clause
 google.golang.org/genproto/googleapis/rpc/status,https://github.com/googleapis/go-genproto/blob/3dc84a4a5aaa/googleapis/rpc/LICENSE,Apache-2.0
 google.golang.org/grpc,https://github.com/grpc/grpc-go/blob/v1.83.2/LICENSE,Apache-2.0
 google.golang.org/protobuf,https://github.com/protocolbuffers/protobuf-go/blob/v1.36.11/LICENSE,BSD-3-Clause

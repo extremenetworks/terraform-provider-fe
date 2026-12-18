@@ -10,6 +10,8 @@ lint:
 	golangci-lint run
 
 generate:
+	./scripts/generated-headers.sh
+	./scripts/third-party-licenses.sh
 	cd tools; go generate ./...
 	go run ./internal/schemasnapshot/cmd/schemasnapshot -o schema/provider.json
 

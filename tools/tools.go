@@ -1,3 +1,6 @@
+// Copyright (c) Extreme Networks, Inc.
+// SPDX-License-Identifier: MPL-2.0
+
 //go:build generate
 
 package tools

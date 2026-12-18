@@ -20,5 +20,8 @@ project {
 
     # GoReleaser tooling configuration
     ".goreleaser.yml",
+
+    # licence texts of third-party modules, copied unchanged
+    "THIRD_PARTY_LICENSES/**",
   ]
 }
