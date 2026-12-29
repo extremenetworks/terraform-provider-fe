@@ -1,3 +1,15 @@
+## 1.0.1
+
+NOTES:
+
+Packaging and compliance release. No functional changes to the provider.
+
+* Vulnerabilities are reported to Extreme Networks PSIRT at psirt@extremenetworks.com (SECURITY.md replaces the v1.0.0 placeholder contact). SECURITY.md is now part of the release archive.
+* Every release archive includes `THIRD_PARTY_LICENSES`: the licence and notice files of each third-party module compiled
+  into the provider, unchanged, and a CSV listing them.
+* Every source file carries the Extreme Networks copyright header, generated code included.
+* Updated indirect Go module dependencies and the GitHub Actions used by the build and release pipeline.
+
 ## 1.0.0
 
 FEATURES:
@@ -55,7 +67,3 @@ Client
 
 Docs and release
 * Every resource, data source and action has a description and an example; the provider page explains which sensitive data the state holds and how to protect it.
-* Every release archive includes `THIRD_PARTY_LICENSES`: the licence and notice files of each third-party module compiled
-  into the provider, unchanged, and a CSV listing them.
-* Vulnerabilities are reported to psirt@extremenetworks.com (SECURITY.md).
-* Every source file carries the Extreme Networks copyright header, generated code included.
