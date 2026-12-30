@@ -29,6 +29,7 @@ import (
 	"terraform-provider-fe/internal/provider/ethernet"
 	"terraform-provider-fe/internal/provider/lag"
 	"terraform-provider-fe/internal/provider/misc"
+	"terraform-provider-fe/internal/provider/slpp"
 	"terraform-provider-fe/internal/provider/spbm"
 	"terraform-provider-fe/internal/provider/vlan"
 )
@@ -307,6 +308,9 @@ func (p *fabricEngineProvider) Resources(_ context.Context) []func() resource.Re
 		spbm.NewSpbmInstanceResource,
 		spbm.NewIsisGlobalSettingsResource,
 		lag.NewLagResource,
+		slpp.NewSlppGlobalSettingsResource,
+		slpp.NewSlppPortResource,
+		slpp.NewSlppVlanResource,
 		vlan.NewVlanResource,
 		ethernet.NewEthernetInterfaceResource,
 		ethernet.NewEthernetPortGlobalResource,
@@ -327,6 +331,11 @@ func (p *fabricEngineProvider) DataSources(_ context.Context) []func() datasourc
 		lag.NewLagsDataSource,
 		lag.NewLagStateDataSource,
 		lag.NewLagStatesDataSource,
+		slpp.NewSlppGlobalSettingsDataSource,
+		slpp.NewSlppPortDataSource,
+		slpp.NewSlppVlanDataSource,
+		slpp.NewSlppDataSource,
+		slpp.NewSlppStateDataSource,
 		vlan.NewVlanDataSource,
 		vlan.NewVlansDataSource,
 		vlan.NewVlanStateDataSource,

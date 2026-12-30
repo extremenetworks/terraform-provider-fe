@@ -96,6 +96,10 @@ type Device struct {
 	portVLANs     map[string][]int64
 	portGlobal    map[string]any
 	linkFlap      map[string]any
+	slppEnabled   bool
+	slppVLANs     map[string]bool
+	slppPorts     map[string]map[string]any
+	slppGuard     map[string]slppGuardState
 	faults        []fault
 	version       string
 }
@@ -126,10 +130,14 @@ func New(t testing.TB) *Device {
 		portVLANs:     map[string][]int64{},
 		portGlobal:    PortGlobalDefaults(),
 		linkFlap:      LinkFlapDefaults(),
+		slppVLANs:     map[string]bool{},
+		slppPorts:     map[string]map[string]any{},
+		slppGuard:     map[string]slppGuardState{},
 	}
 	for port := 1; port <= 48; port++ {
 		d.ports["1:"+strconv.Itoa(port)] = AutosensePortDefaults()
 		d.ethernetPorts["1:"+strconv.Itoa(port)] = EthernetPortDefaults()
+		d.slppPorts["1:"+strconv.Itoa(port)] = SlppPortDefaults()
 	}
 	// httptest's default certificate is shared by every test server, so each
 	// device gets its own: a CA trusted for one device must not fit another.
@@ -467,6 +475,7 @@ func (d *Device) route(w http.ResponseWriter, method, path string, body []byte) 
 	case path == "/v0/state/autosense/ports" && method == http.MethodGet:
 		d.listAutosensePortStates(w)
 	case d.routeEthernet(w, method, path, body): // served there
+	case d.routeSlpp(w, method, path, body): // served there
 	default:
 		writeError(w, http.StatusNotFound, path, "no such endpoint")
 	}

@@ -1,0 +1,107 @@
+# Copyright (c) Extreme Networks, Inc.
+# SPDX-License-Identifier: MPL-2.0
+
+# Requires a modified OpenAPI input: tfplugingen-openapi cannot map the anyOf of
+# two integer ranges in SlppPortSettings_guardTimeout and skips slpp_port (and
+# the ports list of the slpp data source) with the original file. See
+# "SLPP: guardTimeout" in README.md for the exact edit.
+
+provider:
+  name: fe
+
+resources:
+  slpp_global_settings:
+    create:
+      path: /v0/configuration/slpp
+      method: PATCH
+    read:
+      path: /v0/configuration/slpp
+      method: GET
+    update:
+      path: /v0/configuration/slpp
+      method: PATCH
+    schema:
+      ignores:
+      - debug
+      - debugLvl
+      - ports
+      - vlans
+
+  slpp_port:
+    create:
+      path: /v0/configuration/slpp/ports/{port}
+      method: PATCH
+    read:
+      path: /v0/configuration/slpp/ports/{port}
+      method: GET
+    update:
+      path: /v0/configuration/slpp/ports/{port}
+      method: PATCH
+    schema:
+      ignores:
+      - debug
+      - debugLvl
+
+  slpp_vlan:
+    create:
+      path: /v0/configuration/slpp/vlan/{vlan_id}
+      method: PATCH
+    read:
+      path: /v0/configuration/slpp/vlan/{vlan_id}
+      method: GET
+    update:
+      path: /v0/configuration/slpp/vlan/{vlan_id}
+      method: PATCH
+    schema:
+      ignores:
+      - debug
+      - debugLvl
+
+data_sources:
+  slpp_global_settings:
+    read:
+      path: /v0/configuration/slpp
+      method: GET
+    schema:
+      ignores:
+      - debug
+      - debugLvl
+      - ports
+      - vlans
+
+  # Full SLPP configuration: global state plus every port and VLAN entry.
+  slpp:
+    read:
+      path: /v0/configuration/slpp
+      method: GET
+    schema:
+      ignores:
+      - debug
+      - debugLvl
+
+  slpp_port:
+    read:
+      path: /v0/configuration/slpp/ports/{port}
+      method: GET
+    schema:
+      ignores:
+      - debug
+      - debugLvl
+
+  slpp_vlan:
+    read:
+      path: /v0/configuration/slpp/vlan/{vlan_id}
+      method: GET
+    schema:
+      ignores:
+      - debug
+      - debugLvl
+
+  slpp_state:
+    read:
+      path: /v0/state/slpp
+      method: GET
+    schema:
+      ignores:
+      - debug
+      - debugLvl

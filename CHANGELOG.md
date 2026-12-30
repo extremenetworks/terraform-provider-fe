@@ -1,3 +1,16 @@
+## Unreleased
+
+FEATURES:
+
+* **New Resource:** `fe_slpp_global_settings`
+* **New Resource:** `fe_slpp_port`
+* **New Resource:** `fe_slpp_vlan`
+* **New Data Source:** `fe_slpp`
+* **New Data Source:** `fe_slpp_global_settings`
+* **New Data Source:** `fe_slpp_port`
+* **New Data Source:** `fe_slpp_state`
+* **New Data Source:** `fe_slpp_vlan`
+
 ## 1.0.1
 
 NOTES:

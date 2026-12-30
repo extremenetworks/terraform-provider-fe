@@ -1036,6 +1036,116 @@
         "computed": true
       }
     },
+    "fe_slpp": {
+      "enabled": {
+        "type": "tftypes.Bool",
+        "computed": true
+      },
+      "ports": {
+        "type": "nested list",
+        "computed": true
+      },
+      "ports.port_name": {
+        "type": "tftypes.String",
+        "computed": true
+      },
+      "ports.port_settings": {
+        "type": "nested single",
+        "computed": true
+      },
+      "ports.port_settings.enable_guard": {
+        "type": "tftypes.Bool",
+        "computed": true
+      },
+      "ports.port_settings.enable_packet_rx": {
+        "type": "tftypes.Bool",
+        "computed": true
+      },
+      "ports.port_settings.guard_timeout": {
+        "type": "tftypes.Number",
+        "computed": true
+      },
+      "ports.port_settings.packet_rx_threshold": {
+        "type": "tftypes.Number",
+        "computed": true
+      },
+      "vlans": {
+        "type": "nested list",
+        "computed": true
+      },
+      "vlans.enabled": {
+        "type": "tftypes.Bool",
+        "computed": true
+      },
+      "vlans.vlan_id": {
+        "type": "tftypes.Number",
+        "computed": true
+      }
+    },
+    "fe_slpp_global_settings": {
+      "enabled": {
+        "type": "tftypes.Bool",
+        "computed": true
+      }
+    },
+    "fe_slpp_port": {
+      "enable_guard": {
+        "type": "tftypes.Bool",
+        "computed": true
+      },
+      "enable_packet_rx": {
+        "type": "tftypes.Bool",
+        "computed": true
+      },
+      "guard_timeout": {
+        "type": "tftypes.Number",
+        "computed": true
+      },
+      "packet_rx_threshold": {
+        "type": "tftypes.Number",
+        "computed": true
+      },
+      "port": {
+        "type": "tftypes.String",
+        "required": true
+      }
+    },
+    "fe_slpp_state": {
+      "ports": {
+        "type": "nested list",
+        "computed": true
+      },
+      "ports.port_name": {
+        "type": "tftypes.String",
+        "computed": true
+      },
+      "ports.safe_guard": {
+        "type": "nested single",
+        "computed": true
+      },
+      "ports.safe_guard.origin": {
+        "type": "tftypes.String",
+        "computed": true
+      },
+      "ports.safe_guard.status": {
+        "type": "tftypes.String",
+        "computed": true
+      },
+      "ports.safe_guard.timer_count": {
+        "type": "tftypes.Number",
+        "computed": true
+      }
+    },
+    "fe_slpp_vlan": {
+      "enabled": {
+        "type": "tftypes.Bool",
+        "computed": true
+      },
+      "vlan_id": {
+        "type": "tftypes.Number",
+        "required": true
+      }
+    },
     "fe_spbm_global_settings": {
       "enabled": {
         "type": "tftypes.Bool",
@@ -2124,6 +2234,48 @@
       "origin": {
         "type": "tftypes.String",
         "computed": true
+      }
+    },
+    "fe_slpp_global_settings": {
+      "enabled": {
+        "type": "tftypes.Bool",
+        "required": true
+      }
+    },
+    "fe_slpp_port": {
+      "enable_guard": {
+        "type": "tftypes.Bool",
+        "optional": true,
+        "computed": true
+      },
+      "enable_packet_rx": {
+        "type": "tftypes.Bool",
+        "optional": true,
+        "computed": true
+      },
+      "guard_timeout": {
+        "type": "tftypes.Number",
+        "optional": true,
+        "computed": true
+      },
+      "packet_rx_threshold": {
+        "type": "tftypes.Number",
+        "optional": true,
+        "computed": true
+      },
+      "port": {
+        "type": "tftypes.String",
+        "required": true
+      }
+    },
+    "fe_slpp_vlan": {
+      "enabled": {
+        "type": "tftypes.Bool",
+        "required": true
+      },
+      "vlan_id": {
+        "type": "tftypes.Number",
+        "required": true
       }
     },
     "fe_spbm_global_settings": {
