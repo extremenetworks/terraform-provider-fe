@@ -165,7 +165,7 @@ func (c *Client) scrub(raw []byte, login bool) string {
 
 // passwordWithheld replaces text from the token exchange's answer that holds
 // the password.
-const passwordWithheld = "(the device's answer is not shown: it contains the configured password)"
+const passwordWithheld = "(the device's answer is not shown: it contains the configured password)" //nolint:gosec // a message, not a credential.
 
 // loginNotJSON replaces the decoding error for an answer to the token exchange
 // that is not the expected JSON (see send).
@@ -273,8 +273,10 @@ func (v view) decode(consume consumeFunc, budget *int) (view, bool) {
 	emit := func(b []byte, from, to int) {
 		sb.Write(b)
 		for range b {
-			start = append(start, int32(v.rawStart(from)))
-			end = append(end, int32(v.rawEnd(to-1)))
+			// Offsets index text no longer than maxResponseBody (8 MiB) plus
+			// the error prefix, far below math.MaxInt32.
+			start = append(start, int32(v.rawStart(from))) //nolint:gosec // bounded, see above.
+			end = append(end, int32(v.rawEnd(to-1)))       //nolint:gosec // bounded, see above.
 		}
 	}
 	for i := 0; i < len(v.text); {

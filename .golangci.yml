@@ -7,6 +7,7 @@ linters:
     - durationcheck
     - errcheck
     - forcetypeassert
+    - gosec
     - godot
     - ineffassign
     - makezero
@@ -25,6 +26,15 @@ linters:
       - common-false-positives
       - legacy
       - std-error-handling
+    rules:
+      # Tests and the loopback fake device use fixed fixture credentials, a
+      # seeded PRNG and echoing handlers on purpose; gosec covers shipped code.
+      - path: _test\.go$
+        linters:
+          - gosec
+      - path: internal/acceptance_tests/
+        linters:
+          - gosec
     paths:
       - third_party$
       - builtin$

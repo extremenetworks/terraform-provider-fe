@@ -30,7 +30,7 @@ import (
 )
 
 // authTokenGeneratePath is the FE token-generation endpoint (relative to base).
-const authTokenGeneratePath = "/v0/operation/auth-token/:generate"
+const authTokenGeneratePath = "/v0/operation/auth-token/:generate" //nolint:gosec // an API path, not a credential.
 
 const (
 	defaultTimeout = 60 * time.Second
@@ -262,7 +262,7 @@ func (c *Client) applyAuth(req *http.Request) string {
 	if token != "" {
 		// Present the token both ways: the spec declares a cookie (x-auth-token),
 		// but many FE/EXOS builds expect the X-Auth-Token header.
-		req.AddCookie(&http.Cookie{Name: "x-auth-token", Value: token})
+		req.AddCookie(&http.Cookie{Name: "x-auth-token", Value: token}) //nolint:gosec // a request cookie: Secure, HttpOnly and SameSite only apply to cookies a server sets.
 		req.Header.Set("X-Auth-Token", token)
 	}
 	return token
