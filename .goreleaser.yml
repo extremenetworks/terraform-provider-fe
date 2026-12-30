@@ -4,8 +4,11 @@ version: 2
 project_name: terraform-provider-fe
 before:
   hooks:
-    # this is just an example and not a requirement for provider building/publishing
-    - go mod tidy
+    # Build from exactly the module set CI tested and scanned: fetch what go.sum
+    # records and check it, but never re-resolve (go mod tidy could change
+    # go.mod and go.sum at release time).
+    - go mod download
+    - go mod verify
 builds:
 - env:
     # goreleaser does not work with CGO, it could also complicate
